@@ -1,59 +1,92 @@
-# ShippingManagementSystem
+# ShipSmart: Shipping Management System (Web)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.8.
+Angular front end for **ShipSmart**, a shipping and delivery management platform. Merchants create orders, employees manage and dispatch them, and delivery reps carry them out. This repo is the web client. The back end lives in [shipping-management-system-api](https://github.com/khaledaymanmahmoud/shipping-management-system-api).
 
-## Development server
+**Live demo:** https://shipping-management-system.vercel.app/
 
-To start a local development server, run:
+![Dashboard](docs/screenshots/dashboard.png)
 
-```bash
-ng serve
+## What it does
+
+- Order lifecycle from creation to delivery, with statuses such as New, Pending, Delivered to the Representative, Delivered, Partially Delivered, Postponed, Cannot Be Reached, Canceled by Customer and Rejected (with or without payment).
+- Separate workspaces for each role, with route guards on both role and permission.
+- Management of merchants, delivery reps, employees, branches, cities and governorates, shipping types and pricing standards.
+- Permission groups that decide which modules an employee can view or edit.
+- Print and export for order lists, plus password reset by email.
+
+## Roles
+
+| Role | What they can do |
+| --- | --- |
+| Admin | Full access, including settings and permission groups |
+| Employee | Manage orders, users and places, limited by their permission group |
+| Merchant | Create and track their own orders |
+| Delivery rep (shipping representative) | See assigned orders and update delivery status |
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Login](docs/screenshots/login.png) **Login** | ![Orders list](docs/screenshots/orders-list.png) **Orders list** |
+| ![Order details](docs/screenshots/order-details.png) **Order details** | ![Merchants](docs/screenshots/merchants.png) **Merchants** |
+| ![Employees](docs/screenshots/employees.png) **Employees** | ![Permission groups](docs/screenshots/permission-groups.png) **Permission groups** |
+| ![Merchant orders](docs/screenshots/merchant-orders.png) **Merchant view: order history** | |
+
+## Tech stack
+
+- Angular 19 (standalone components, router with guards, HTTP interceptor for JWT)
+- TypeScript 5.7, RxJS 7.8
+- Karma and Jasmine for unit tests
+- Deployed on Vercel
+
+## Project structure
+
+```
+src/app/
+  components/
+    employee/    # orders, users, places, branches, permissions, settings
+    merchant/    # merchant dashboard and orders
+    delivery/    # delivery rep dashboard and orders
+  pages/auth/    # login, forgot and reset password
+  core/          # guards, interceptors, models, services
+  shared/        # profile, not-found, unauthorized
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Auth flow: the login call returns a JWT, the role and a permission map. `authGuard`, `roleGuard` and `permissionOrRoleGuard` use them to protect routes, and `authInterceptor` adds the token to API calls.
 
-## Code scaffolding
+## Run locally
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+You need Node.js 18+ and the Angular CLI.
 
 ```bash
-ng generate --help
+git clone https://github.com/khaledaymanmahmoud/shipping-management-system-web.git
+cd shipping-management-system-web
+npm install
+npm start        # serves http://localhost:4200
 ```
 
-## Building
+Point the app at an API: start [shipping-management-system-api](https://github.com/khaledaymanmahmoud/shipping-management-system-api) locally (see its README), then make sure the API base URL used in the services under `src/app/core/services` matches your local API address. The API allows `http://localhost:4200` through CORS.
 
-To build the project run:
+Other commands:
 
 ```bash
-ng build
+npm run build    # production build in dist/
+npm test         # unit tests
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Demo accounts
 
-## Running unit tests
+The live demo runs on fictional seed data. Every seeded user has an `@example.com` email, and the password for all of them is `Demo@12345`. You can find emails in the lists inside the app, for example:
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- Employee: `saramahmoud@example.com`
+- Merchant: `noor.fashion@example.com`
 
-```bash
-ng test
-```
+Please don't change or delete data on the shared demo.
 
-## Running end-to-end tests
+## Related
 
-For end-to-end (e2e) testing, run:
+- API: https://github.com/khaledaymanmahmoud/shipping-management-system-api
 
-```bash
-ng e2e
-```
+## License
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT, see [LICENSE](LICENSE).
