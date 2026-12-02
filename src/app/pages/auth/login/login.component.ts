@@ -25,25 +25,25 @@ export class LoginComponent implements OnInit {
   isTestAccountsExpanded: boolean = false; // Track the test accounts card expansion
   Emails:string[] =[
     "admin@gmail.com",
-    "noura.ahmed@company.com",
-    "youssef.omar@company.com",
-    "amira.hassan@company.com",
-    "marwa.hany@store.com",
-    "amira.khaled@company.com",
+    "saramahmoud@example.com",
+    "alihussein@example.com",
+    "peternagi@example.com",
+    "noor.fashion@example.com",
+    "ahmedsamy.delivery@example.com",
   ]
   Passwords: string[]= [
     "P@ssword123",
-    "Noura#456",
-    "Youssef$789",
-    "Amira!101",
-    "Marwa#7890",
-    "Amira!3456",
+    "Demo@12345",
+    "Demo@12345",
+    "Demo@12345",
+    "Demo@12345",
+    "Demo@12345",
   ]
   Role:string[]=[
     Role.ADMIN,
-    'Supervisor',
-    'Operator',
-    'Coordinator',
+    'Employee - Managers',
+    'Employee - Customer Support',
+    'Employee - Data Entry',
     Role.MERCHANT,
     Role.SALES_REPRESENTATIVE,
   ]
