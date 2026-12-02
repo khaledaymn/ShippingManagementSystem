@@ -54,6 +54,10 @@ src/app/
 
 Auth flow: the login call returns a JWT, the role and a permission map. `authGuard`, `roleGuard` and `permissionOrRoleGuard` use them to protect routes, and `authInterceptor` adds the token to API calls.
 
+## API Documentation
+
+Full interactive API reference (ReDoc) for the Shipping Management System: [View the API docs](https://api-documentation-iota.vercel.app/?spec=specs/ShippingManagementSystem.json&n1=Shipping&n2=Management).
+
 ## Run locally
 
 You need Node.js 18+ and the Angular CLI.
