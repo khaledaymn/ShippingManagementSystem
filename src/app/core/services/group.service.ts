@@ -64,16 +64,16 @@ export class GroupService {
     )
   }
 
-  getAllMedules(): Observable<PaginationResponse<Medule>> {
-    let httpParams = new HttpParams()
-      .set('pageIndex', 1)
-      .set('pageSize', 20);
+  // getAllMedules(): Observable<PaginationResponse<Medule>> {
+  //   let httpParams = new HttpParams()
+  //     .set('pageIndex', 1)
+  //     .set('pageSize', 20);
 
-    return this.http.get<PaginationResponse<Medule>>(`${this.apiUrl}/GetAll`, { params: httpParams })
-      .pipe(
-        catchError(this.handleError)
-      );
-  }
+  //   return this.http.get<PaginationResponse<Medule>>(`${this.apiUrl}/GetAll`, { params: httpParams })
+  //     .pipe(
+  //       catchError(this.handleError)
+  //     );
+  // }
 
   // Handle HTTP errors
   private handleError(error: any): Observable<never> {
