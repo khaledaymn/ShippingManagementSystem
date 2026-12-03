@@ -67,7 +67,7 @@ export class DeliveryOrdersViewComponent implements OnInit, OnDestroy {
         type: 'date',
         format: (value) => new Date(value).toLocaleDateString('en-GB')
       },
-      { key: "isDeleted", label: "Status", type: "action", sortable: false, width: "100px", align: "center" }
+      { key: "isDeleted", label: "Active", type: "action", sortable: false, width: "100px", align: "center" }
     ],
     actions: [
       {
@@ -700,7 +700,7 @@ export class DeliveryOrdersViewComponent implements OnInit, OnDestroy {
 
   // Formatting Methods
   formatOrderStatus(status: string): string {
-    return status.replace(/([A-Z])/g, ' $1').trim();
+    return status.replace(/([A-Z])/g, ' $1').trim().replace('Pendding', 'Pending');
   }
 
   private formatOrderType(type: string): string {
@@ -747,7 +747,7 @@ export class DeliveryOrdersViewComponent implements OnInit, OnDestroy {
               .orders-table th { background-color: #f2f2f2; }
               .status-badge { padding: 2px 6px; border-radius: 3px; font-size: 10px; }
               .status-new { background-color: #e3f2fd; color: #1976d2; }
-              .status-pending { background-color: #fff3e0; color: #f57c00; }
+              .status-pendding { background-color: #fff3e0; color: #f57c00; }
               .status-deliveredtotherepresentative { background-color: #ede7f6; color: #7b1fa2; }
               .status-delivered { background-color: #e8f5e8; color: #388e3c; }
               .status-cannotbereached { background-color: #ffebee; color: #c62828; }

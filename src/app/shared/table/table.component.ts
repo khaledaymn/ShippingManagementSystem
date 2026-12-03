@@ -365,12 +365,27 @@ export class TableComponent implements OnInit, OnDestroy, OnChanges {
     }
   }
 
+  private static readonly ORDER_STATUS_KEYS = new Set([
+    "new",
+    "pendding",
+    "deliveredtotherepresentative",
+    "delivered",
+    "cannotbereached",
+    "postponed",
+    "partiallydelivered",
+    "canceledbycustomer",
+    "rejectedwithpayment",
+    "rejectedwithpartialpayment",
+    "rejectedwithoutpayment"
+  ])
+
   getBadgeClass(value: any, column: TableColumn): string {    
     if (value === null || value === undefined) return "badge bg-secondary"
     if (column.type === "boolean") {
       return value ? "badge bg-success" : "badge bg-secondary"
     }
-    return "badge bg-primary"
+    const key = value.toString().toLowerCase()
+    return TableComponent.ORDER_STATUS_KEYS.has(key) ? `badge status-${key}` : "badge bg-secondary"
   }
 
   getBadgeText(value: any, column: TableColumn): string {
@@ -378,7 +393,7 @@ export class TableComponent implements OnInit, OnDestroy, OnChanges {
     if (column.type === "boolean") {
       return value ? "Active" : "Inactive"
     }
-    return value.toString()
+    return column.format ? column.format(value) : value.toString()
   }
 
   getColumnCount(): number {

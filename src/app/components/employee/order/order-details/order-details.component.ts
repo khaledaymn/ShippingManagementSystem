@@ -200,7 +200,7 @@ export class OrderDetailsComponent implements OnInit, OnDestroy {
   }
 
   formatOrderStatus(status: string): string {
-    return OrderStateOptions.find(option => option.value === status)?.label || status;
+    return (OrderStateOptions.find(option => option.value === status)?.label || status).replace('Pendding', 'Pending');
   }
 
   formatOrderType(type: string): string {

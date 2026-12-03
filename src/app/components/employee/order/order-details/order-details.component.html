@@ -51,7 +51,7 @@
       </div>
       <div class="detail-item">
         <div class="label"><i class="bi bi-tag-fill"></i> Order Status</div>
-        <div class="value">{{ formatOrderStatus(order.orderState) }}</div>
+        <div class="value"><span class="badge status-{{ order.orderState.toLowerCase() }}">{{ formatOrderStatus(order.orderState) }}</span></div>
       </div>
       <div class="detail-item">
         <div class="label"><i class="bi bi-cart-fill"></i> Order Type</div>
